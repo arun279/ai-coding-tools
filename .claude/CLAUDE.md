@@ -48,7 +48,7 @@ Rankings, higher = better. Cost reflects what I actually pay, not list price. In
 |-------------|------|--------------|-------|
 | gpt-5.6-sol | 8    | 8            | 5     |
 | sonnet-5    | 5    | 5            | 7     |
-| opus-4.8    | 4    | 7            | 8     |
+| opus-5      | 4    | 8            | 8     |
 | fable-5     | 2    | 9            | 9     |
 
 How to apply:
