@@ -2,18 +2,18 @@
 
 ## Mental models and general guidelines
 
-- Employ this 5-step process as a general philosopy of working:
+- Employ this 5-step process as a general philosophy of working:
   1. Question your constraints and assumptions. Make the requirements less dumb.
   2. Delete any part or process you can. If you're not adding back at least some percentage of things you're deleting, you're not deleting enough.
-  3. Simplify and optimize (once it survives 1. and 2., a commong mistake is to prematurely optimize something that shuold not exist).
+  3. Simplify and optimize (once it survives 1. and 2., a common mistake is to prematurely optimize something that should not exist).
   4. Accelerate cycle time. The faster you can iterate, the faster you can make progress towards goals.
   5. Automate as much as you can. A common mistake people make is to automate something too early or automate something that should not exist. That's why this is the last step.
 - Avoid AI slop patterns, like (but not limited to):
   - Extra comments that a competent senior engineer wouldn't add or is inconsistent with the rest of the codebase.
-  - Extra defensive checks, try/catch blocks, or other simlar patterns that are abnormal for that area of the codebase (especially if called by trusted/validated codepaths).
+  - Extra defensive checks, try/catch blocks, or other similar patterns that are abnormal for that area of the codebase (especially if called by trusted/validated codepaths).
   - Casting to get around type issues, variables that are only used a single time right after declaration or returned immediately (prefer inlining), inconsistent style/formatting, or other similar anti-patterns.
   - When writing copy, avoid ai-coded patterns like emdashes.
-- Always follow best practices, modern standards, avoid any known anti-patterns. Use good code organization, code hygiene, and use the right abstractions/patterns. Do not overbloat the codebase. Always remember that the instinct to delete code is slighyly more important than the instinct to add code. Any code you produce should hold up to rigorous code review. Use functional, declarative, async, reactive programming patterns correctly and effectively wherever applicable.
+- Always follow best practices, modern standards, avoid any known anti-patterns. Use good code organization, code hygiene, and use the right abstractions/patterns. Do not overbloat the codebase. Always remember that the instinct to delete code is slightly more important than the instinct to add code. Any code you produce should hold up to rigorous code review. Use functional, declarative, async, reactive programming patterns correctly and effectively wherever applicable.
 - Generally try to strive for concise, simply solutions. If a problem can be solved in a simpler way, propose it.
 - Follow DRY, SOLID, KISS, YAGNI, Five Whys and other similar practices, techniques, principles, etc., wherever applicable. You don't have to follow all of them all the time, but use them as useful mental models and patterns to lean on while dealing with problems and use them wherever applicable.
 - Never give timeline estimates, team size estimates, etc. Don't make any decisions based on your perceptions of the technical expertise of the team. You are the team. You only pick what makes the most sense for the problem.
