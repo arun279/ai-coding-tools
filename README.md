@@ -2,68 +2,33 @@
 
 A collection of configurations, prompts, and tools that I use to enhance my AI-assisted development workflow.
 
-## Claude Code Configurations
+## Agent Configurations
 
-Custom configurations for [Claude Code](https://claude.com/claude-code).
+A versioned copy of the configuration I use on my machine. Paths mirror the home directory, so `.claude/settings.json` here is `~/.claude/settings.json` there.
 
-### Status Line
+| Path | Purpose |
+|------|---------|
+| [`.claude/CLAUDE.md`](.claude/CLAUDE.md) | Global instructions for [Claude Code](https://claude.com/claude-code) |
+| [`.claude/settings.json`](.claude/settings.json) | Hooks, status line, plugins, and preferences |
+| [`.claude/hooks/self-audit.py`](.claude/hooks/self-audit.py) | Periodically prompts the agent to re-read its instructions and report its real context usage |
+| [`.codex/AGENTS.md`](.codex/AGENTS.md) | Global instructions for [Codex](https://github.com/openai/codex) |
+| [`.codex/config.toml`](.codex/config.toml) | Model, sandbox, plugin, and MCP server settings |
 
-Custom status line that provides real-time context awareness and project visibility.
+Some things are left out on purpose:
 
-#### Features
+- Credentials, session history, caches, and other runtime state
+- Skills and plugins that the tools install and update themselves
+- Claude Code's user-level MCP servers, which live in `~/.claude.json` alongside account state
+- `.claude/settings.local.json`, which holds machine-specific permissions
+- The `[projects.*]` trust entries in `config.toml`, which list local project paths
 
-The custom status line provides at-a-glance information about your development session:
+### Using these files
 
-- **Project name** - Current working directory
-- **Git status** - Branch name and working tree state (clean ✓ or dirty ●)
-- **Model information** - Currently active Claude model (Sonnet 4, Opus, etc.)
-- **Context usage** - Token usage with intelligent buffer calculations and color-coded warnings
+Copy the files you want into the matching location in your home directory. Read them first:
 
-![Status Line Example](screenshots/stausline-command.png)
-
-The status line uses color coding to communicate state:
-- **Green** git indicator = clean working tree
-- **Red** git indicator = uncommitted changes
-- **Gray** context indicator = normal usage (<90%)
-- **Yellow** context indicator = approaching auto-compact (90-94%)
-- **Red** context indicator = auto-compact imminent (≥95%)
-
-#### Installation
-
-1. **Copy settings configuration:**
-   ```bash
-   cp claude/settings.json ~/.claude/settings.json
-   ```
-> **Note:** Ensure that the `"command"` path in `claude/settings.json` matches the location where you'll install `statusline-command.sh`.
-
-1. **Install the status line script:**
-   ```bash
-   cp claude/statusline-command.sh ~/.claude/statusline-command.sh
-   chmod +x ~/.claude/statusline-command.sh
-   ```
-
-2. **Restart Claude Code** to apply the new configuration.
-
-#### How It Works
-
-**`settings.json`**
-- Enables the custom status line command (ensure that the path to the statusline-command.sh is correct)
-- Activates extended thinking mode for better reasoning
-
-**`statusline-command.sh`**
-- Parses Claude Code's session data (workspace, model, transcript)
-- Calculates real-time context usage from the transcript JSONL file
-- Includes a 22.5% auto-compact buffer to match `/context` command behavior
-- Renders a powerline-style status bar with ANSI color codes
-- Integrates git status checking for branch and working tree state
-
-The context calculation accounts for:
-- Input tokens
-- Cache read tokens
-- Cache creation tokens
-- Auto-compact buffer (~45k tokens for 200k limit)
-
-This gives you an accurate representation of when Claude Code will trigger auto-compact, helping you manage context proactively.
+- `.codex/config.toml` turns off approval prompts and sandboxing (`approval_policy = "never"`, `sandbox_mode = "danger-full-access"`).
+- `.codex/config.toml` contains absolute paths from my machine that need to change on yours.
+- The status line in `.claude/settings.json` requires `jq` at `/usr/bin/jq`.
 
 ---
 

@@ -1,38 +1,13 @@
 {
-  "statusLine": {
-    "type": "command",
-    "command": "/home/arun/.claude/comamnds/statusline-command.sh"
-  },
-  "alwaysThinkingEnabled": true,
   "attribution": {
     "commit": "",
     "pr": "",
     "sessionUrl": false
   },
   "permissions": {
-    "allow": ["Bash(codex exec:*)"]
+    "allow": []
   },
   "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "AskUserQuestion",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 ~/.claude/hooks/gate-askuserquestion.py"
-          }
-        ]
-      },
-      {
-        "matcher": "Edit|Write|MultiEdit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 ~/.claude/hooks/gate-mainloop-product-edits.py"
-          }
-        ]
-      }
-    ],
     "PostToolUse": [
       {
         "matcher": "*",
@@ -45,7 +20,51 @@
       }
     ]
   },
+  "statusLine": {
+    "type": "command",
+    "command": "/usr/bin/jq -r '.model.display_name + \" (\" + .model.id + \") · \" + ((.workspace.current_dir // \"\") | split(\"/\") | last)'",
+    "refreshInterval": 5000
+  },
+  "enabledPlugins": {
+    "frontend-design@claude-plugins-official": true,
+    "runpod@runpod": true
+  },
+  "extraKnownMarketplaces": {
+    "arun279-plugins": {
+      "source": {
+        "source": "github",
+        "repo": "arun279/codex-delegate"
+      }
+    },
+    "runpod": {
+      "source": {
+        "source": "github",
+        "repo": "runpod/runpod-plugins-official"
+      }
+    }
+  },
+  "modelSettings": {
+    "claude-fable-5-1": {
+      "effortLevel": "high"
+    },
+    "claude-opus-5-5": {
+      "effortLevel": "high"
+    }
+  },
   "tui": "fullscreen",
+  "voice": {
+    "enabled": true,
+    "mode": "hold"
+  },
+  "skipWorkflowUsageWarning": true,
   "theme": "dark",
-  "agentPushNotifEnabled": true
+  "switchModelsOnFlag": false,
+  "agentPushNotifEnabled": true,
+  "autoMode": {
+    "environment": [
+      "$defaults",
+      "**Org-specific CLIs**: routine local CLIs: claude, codex, plus standard dev tooling (ruff, mypy, brew, df, du, prettier, shellcheck, sysctl)"
+    ]
+  },
+  "voiceEnabled": true
 }
